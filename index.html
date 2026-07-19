@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>To-Do List</h1>
+      <p class="subtitle">Stay on top of your tasks with live updates.</p>
+
+      <form id="task-form" class="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input id="task-input" name="task" type="text" placeholder="What needs to be done?" maxlength="80" required />
+        <button type="submit">Add task</button>
+      </form>
+
+      <div class="toolbar">
+        <p id="counter" aria-live="polite">0 tasks remaining</p>
+        <div class="filters" role="group" aria-label="Filter tasks">
+          <button class="filter-btn active" data-filter="all" type="button">All</button>
+          <button class="filter-btn" data-filter="active" type="button">Active</button>
+          <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+        </div>
+      </div>
+
+      <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+      <section class="sync-note" aria-label="State sync explanation">
+        <h2>How the state stays in sync</h2>
+        <p>
+          I keep a task array as the single source of truth, and every add, toggle, and delete action updates that array first.
+          The list UI is then rebuilt from that array, so the page always reflects the current state instead of relying on stale DOM nodes.
+          This keeps the data and the rendered list consistent and makes the app easier to extend with new features.
+          The filter logic also reads from the same shared state, which prevents mismatches between what is shown and what is stored.
+        </p>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
